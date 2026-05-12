@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>RGB Atmospheric Analyser</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- iro.js Color Picker -->
+    <script src="https://cdn.jsdelivr.net/npm/@jaames/iro@5"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0f172a;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        color: white;
+      }
+
+      .container {
+        width: 1000px;
+        background: #111827;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 42px;
+        font-weight: 700;
+        color: #e2e8f0;
+      }
+
+      .top-section {
+        display: flex;
+        gap: 50px;
+        align-items: stretch;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* LEFT SIDE */
+
+      .picker-card {
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 20px;
+        width: 420px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .picker-title {
+        margin-bottom: 20px;
+        font-size: 24px;
+        font-weight: 600;
+        color: #cbd5e1;
+      }
+
+      #picker {
+        margin-bottom: 20px;
+      }
+
+      .basic-colors {
+        margin-top: 20px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .color-dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        transition: 0.2s ease;
+      }
+
+      .color-dot:hover {
+        transform: scale(1.15);
+        border-color: white;
+      }
+
+      /* RIGHT SIDE */
+
+      .analysis-card {
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 20px;
+        width: 420px;
+      }
+
+      .preview-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-align: center;
+        color: #cbd5e1;
+      }
+
+      .preview-box {
+        width: 100%;
+        height: 180px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s ease;
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
+      }
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        font-size: 20px;
+      }
+
+      .label {
+        color: #cbd5e1;
+      }
+
+      .value {
+        color: #38bdf8;
+        font-weight: 600;
+      }
+
+      .equation-box {
+        margin-top: 30px;
+        background: #0f172a;
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .equation-title {
+        color: #94a3b8;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .equation-value {
+        font-size: 34px;
+        font-weight: 700;
+        color: #22d3ee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>RGB Atmospheric Analyser</h1>
+
+      <div class="top-section">
+        <!-- LEFT -->
+
+        <div class="picker-card">
+          <div class="picker-title">Color Palette</div>
+
+          <div id="picker"></div>
+
+          <!-- BASIC COLORS -->
+
+          <div class="basic-colors">
+            <div
+              class="color-dot"
+              style="background: #ff0000"
+              data-color="#ff0000"
+            ></div>
+
+            <div
+              class="color-dot"
+              style="background: #00ff00"
+              data-color="#00ff00"
+            ></div>
+
+            <div
+              class="color-dot"
+              style="background: #0000ff"
+              data-color="#0000ff"
+            ></div>
+
+            <div
+              class="color-dot"
+              style="background: #ffff00"
+              data-color="#ffff00"
+            ></div>
+
+            <div
+              class="color-dot"
+              style="background: #ff00ff"
+              data-color="#ff00ff"
+            ></div>
+
+            <div
+              class="color-dot"
+              style="background: #00ffff"
+              data-color="#00ffff"
+            ></div>
+
+            <div
+              class="color-dot"
+              style="background: #ffffff"
+              data-color="#ffffff"
+            ></div>
+
+            <div
+              class="color-dot"
+              style="background: #000000"
+              data-color="#000000"
+            ></div>
+
+            <div
+              class="color-dot"
+              style="background: #87ceeb"
+              data-color="#87ceeb"
+            ></div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="analysis-card">
+          <div class="preview-title">Selected Color</div>
+
+          <div class="preview-box" id="previewBox"></div>
+
+          <div class="info-row">
+            <span class="label">HEX</span>
+            <span class="value" id="hexValue"></span>
+          </div>
+
+          <div class="info-row">
+            <span class="label">Red (R)</span>
+            <span class="value" id="redValue"></span>
+          </div>
+
+          <div class="info-row">
+            <span class="label">Green (G)</span>
+            <span class="value" id="greenValue"></span>
+          </div>
+
+          <div class="info-row">
+            <span class="label">Blue (B)</span>
+            <span class="value" id="blueValue"></span>
+          </div>
+
+          <div class="equation-box">
+            <div class="equation-title">B/G + B/R</div>
+
+            <div class="equation-value" id="equationValue">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Create Color Picker
+
+      const colorPicker = new iro.ColorPicker("#picker", {
+        width: 320,
+
+        color: "#87CEEB",
+
+        borderWidth: 2,
+
+        borderColor: "#fff",
+
+        layout: [
+          {
+            component: iro.ui.Box,
+          },
+
+          {
+            component: iro.ui.Slider,
+            options: {
+              sliderType: "hue",
+            },
+          },
+        ],
+      });
+
+      // Elements
+
+      const previewBox = document.getElementById("previewBox");
+
+      const hexValue = document.getElementById("hexValue");
+
+      const redValue = document.getElementById("redValue");
+
+      const greenValue = document.getElementById("greenValue");
+
+      const blueValue = document.getElementById("blueValue");
+
+      const equationValue = document.getElementById("equationValue");
+
+      // Update UI
+
+      colorPicker.on("color:change", function (color) {
+        const hex = color.hexString;
+
+        const r = color.rgb.r;
+
+        const g = color.rgb.g;
+
+        const b = color.rgb.b;
+
+        // Preview
+
+        previewBox.style.background = hex;
+
+        previewBox.style.boxShadow = `0 0 08px ${hex}`;
+
+        // Values
+
+        hexValue.textContent = hex;
+
+        redValue.textContent = r;
+
+        greenValue.textContent = g;
+
+        blueValue.textContent = b;
+
+        // Equation
+
+        let result = 0;
+
+        if (r !== 0 && g !== 0) {
+          result = b / g + b / r;
+        }
+
+        equationValue.textContent = result.toFixed(4);
+      });
+
+      // Basic Color Buttons
+
+      const dots = document.querySelectorAll(".color-dot");
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const selectedColor = dot.getAttribute("data-color");
+
+          colorPicker.color.hexString = selectedColor;
+        });
+      });
+    </script>
+  </body>
+</html>
